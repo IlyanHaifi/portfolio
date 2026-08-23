@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilyan Haifi Portfolio</title>
+<meta name="description" content="Portfolio d'Ilyan, développeur web. Projets, compétences et contact.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+
+<body>
+
+<!-- Icônes réutilisables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.2l-2.3 3-1.2-1.6L13.7 6H17V3zM3 6h4.5l2.2 3-1.2 1.6L6.8 8H3V6zm14 9l4 4-4 4v-3h-3.3l-8-10.4H3v-2h4.7l8 10.4H17v-3z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 14h2v4h4v2H4v-6zm16-4h-2V6h-4V4h6v6z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2l2.6 1.9 3.2-.3 1 3.1 2.6 1.9-1 3 1 3-2.6 1.9-1 3.1-3.2-.3L12 22l-2.6-1.9-3.2.3-1-3.1L2.6 15.4l1-3-1-3 2.6-1.9 1-3.1 3.2.3L12 2zm-1.2 13.6l5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4 3.4 3.4z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#projets">Aller aux projets</a>
+
+<!-- ÉCRAN DE DÉMARRAGE -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <div class="boot__mark">I</div>
+    <p class="eyebrow" id="boot-status">Connexion au serveur</p>
+    <div class="boot__bar"><i id="boot-bar"></i></div>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <a class="brand" href="#top">
+    <span class="brand__mark" aria-hidden="true">I</span>
+    <span>
+      <span class="brand__name">HAÏFI ILYAN</span>
+      
+    </span>
+  </a>
+
+  <nav class="nav" aria-label="Sections">
+    <a class="nav__link" href="#top"><span class="nav__idx">01</span> Profil</a>
+    <a class="nav__link" href="#projets"><span class="nav__idx">02</span> Discographie</a>
+    <a class="nav__link" href="#competences"><span class="nav__idx">03</span> Compétences</a>
+    <a class="nav__link" href="#contact"><span class="nav__idx">04</span> Booking</a>
+  </nav>
+
+  <div class="queue">
+    <p class="eyebrow">File d'attente</p>
+    <div class="queue__list" id="queue"></div>
+  </div>
+</aside>
+
+<!-- BARRE HAUTE -->
+<header class="topbar" id="topbar">
+  <span class="topbar__name" id="topbar-name">Ilyan</span>
+  <div class="topbar__actions">
+    <button class="btn btn--ghost" id="shuffle-top" type="button">
+      <svg class="btn__icon" aria-hidden="true"><use href="#i-shuffle"></use></svg>
+      Aléatoire
+    </button>
+  </div>
+</header>
+
+<main class="main" id="top">
+
+  <!-- 01 — PRÉSENTATION : en-tête d'artiste -->
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <img class="hero__portrait" id="portrait" src="assets/portrait.jpg" alt="" aria-hidden="true">
+
+    <div class="hero__meta">
+      <span class="verified" tabindex="0" data-tip="Artiste vérifié par lui-même">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+        Artiste vérifié
+      </span>
+    </div>
+
+    <h1 class="display hero__name" id="hero-name">Ilyan</h1>
+
+    <div class="hero__stats">
+      <span><b class="counter num" id="listeners">0</b> auditeurs mensuels</span>
+      <span class="dot">/</span>
+      <span id="stat-ville">Dijon, FR</span>
+      <span class="dot">/</span>
+      <span id="stat-formation">BUT MMI</span>
+    </div>
+
+    <div class="hero__actions">
+      <button class="btn btn--primary" id="hero-play" type="button">
+        <svg class="btn__icon" aria-hidden="true"><use href="#i-play"></use></svg>
+        Lecture
+      </button>
+      <a class="btn btn--outline" id="hero-follow" href="#" target="_blank" rel="noopener">Suivre</a>
+      <span class="chartband" id="chartband">#1 dans les charts Côte-d'Or</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee"></div>
+  </div>
+
+  <!-- Bio -->
+  <section class="section" aria-labelledby="bio-title">
+    <div class="section__head">
+      <div class="section__title">
+        <p class="eyebrow" data-reveal>01 — Présentation</p>
+        <h2 class="display h1" id="bio-title" data-reveal>À propos</h2>
+      </div>
+    </div>
+
+    <div class="bio">
+      <div class="bio__text is-clamped" id="bio" data-reveal></div>
+
+      <aside class="bio__aside" data-reveal>
+        <p class="eyebrow" style="margin-bottom:.75rem">Fiche artiste</p>
+        <dl>
+          <div class="infoline"><dt>Basé à</dt><dd id="info-ville">—</dd></div>
+          <div class="infoline"><dt>Formation</dt><dd id="info-formation">—</dd></div>
+          <div class="infoline"><dt>Sorties</dt><dd id="info-sorties">—</dd></div>
+          <div class="infoline"><dt>Statut</dt><dd>En recherche de stage</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 02 — PROJETS : discographie -->
+  <section class="section" id="projets" aria-labelledby="disco-title">
+    <div class="section__head">
+      <div class="section__title">
+        <p class="eyebrow" data-reveal>02 — Projets</p>
+        <h2 class="display h1" id="disco-title" data-reveal>Discographie</h2>
+      </div>
+      <button class="btn btn--outline" id="shuffle" type="button">
+        <svg class="btn__icon" aria-hidden="true"><use href="#i-shuffle"></use></svg>
+        Lecture aléatoire
+      </button>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 03 — COMPÉTENCES : l'album -->
+  <section class="section" id="competences" aria-labelledby="album-title">
+    <div class="section__head">
+      <div class="section__title">
+        <p class="eyebrow" data-reveal>03 — Compétences</p>
+        <h2 class="display h1" id="album-title" data-reveal>L'album</h2>
+        <p class="muted" style="margin-top:.6rem;max-width:52ch" data-reveal>
+        Plus la piste est longue, plus le domaine est maîtrisé.
+        </p>
+      </div>
+    </div>
+
+    <div class="album">
+      <div data-reveal>
+        <div class="cover">
+          <span class="cover__meta" id="cover-meta">Album · 2026</span>
+          <span class="cover__title" id="cover-title">Skills</span>
+        </div>
+        <p class="mono muted" style="margin-top:.9rem" id="cover-label">—</p>
+      </div>
+
+      <div class="tracks" id="tracks" data-reveal></div>
+    </div>
+  </section>
+
+  <!-- 04 — CONTACT : booking -->
+  <section class="section" id="contact" aria-labelledby="booking-title">
+    <div class="section__head">
+      <div class="section__title">
+        <p class="eyebrow" data-reveal>04 — Contact</p>
+        <h2 class="display h1" id="booking-title" data-reveal>Booking</h2>
+      </div>
+    </div>
+
+    <div class="booking">
+      <div data-reveal>
+        <p class="h2 display" id="booking-hook" style="margin-bottom:1rem">—</p>
+        <p class="muted" id="booking-text" style="max-width:56ch">—</p>
+
+        <div class="booking__links" id="booking-links"></div>
+
+        <p class="mono muted" style="margin-top:1.75rem" id="booking-rep">—</p>
+      </div>
+
+      <div data-reveal>
+        <p class="eyebrow" style="margin-bottom:.5rem">Les fans écoutent aussi</p>
+        <div class="alsolike" id="alsolike"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="mono">© <span id="year">2026</span> Ilyan</span>
+  </footer>
+</main>
+
+<!-- VUE ÉTENDUE -->
+<section class="stage" id="stage" aria-modal="true" role="dialog" aria-labelledby="stage-title" aria-hidden="true">
+  <div class="stage__bg" aria-hidden="true"></div>
+
+  <div class="stage__head">
+    <button class="btn btn--icon" id="stage-close" type="button" aria-label="Réduire le lecteur">
+      <svg class="btn__icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <span class="eyebrow" id="stage-kicker">En lecture</span>
+  </div>
+
+  <div class="stage__body">
+    <div>
+      <div class="stage__art" id="stage-art">S</div>
+      <dl style="margin-top:1.25rem">
+        <div class="infoline"><dt>Rôle</dt><dd id="stage-role">—</dd></div>
+        <div class="infoline"><dt>Sortie</dt><dd id="stage-date">—</dd></div>
+        <div class="infoline"><dt>Crédits</dt><dd id="stage-credits">—</dd></div>
+      </dl>
+    </div>
+
+    <div>
+      <h3 class="display h1" id="stage-title">—</h3>
+      <p class="muted" id="stage-sub" style="margin-top:.4rem">—</p>
+      <div class="stage__liens" id="stage-liens"></div>
+      <div class="stage__sections" id="stage-sections"></div>
+      <div class="stage__galerie" id="stage-galerie"></div>
+    </div>
+  </div>
+
+  <div class="stage__foot">
+    <canvas id="stage-wave" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<!-- LECTEUR PERSISTANT -->
+<footer class="player is-paused" id="player">
+  <div class="player__now">
+    <button class="player__art" id="player-art" type="button" aria-label="Agrandir le lecteur">S</button>
+    <div class="player__labels">
+      <div class="player__title" id="player-title">Introduction</div>
+      <div class="player__sub" id="player-sub">Ilyan · Profil</div>
+    </div>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </div>
+
+  <div class="player__center">
+    <div class="player__controls">
+      <button class="btn btn--icon" id="prev" type="button" aria-label="Piste précédente">
+        <svg class="btn__icon" style="transform:rotate(180deg)" aria-hidden="true"><use href="#i-play"></use></svg>
+      </button>
+      <button class="btn btn--play" id="playpause" type="button" aria-label="Lecture">
+        <svg class="btn__icon" id="playpause-icon" aria-hidden="true"><use href="#i-play"></use></svg>
+      </button>
+      <button class="btn btn--icon" id="next" type="button" aria-label="Piste suivante">
+        <svg class="btn__icon" aria-hidden="true"><use href="#i-play"></use></svg>
+      </button>
+    </div>
+
+    <div class="player__wave">
+      <span class="player__time" id="time-now">0:00</span>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <span class="player__time" id="time-end">0:00</span>
+    </div>
+  </div>
+
+  <div class="player__right">
+    <button class="btn btn--ghost" id="shuffle-player" type="button" aria-label="Lecture aléatoire">
+      <svg class="btn__icon" aria-hidden="true"><use href="#i-shuffle"></use></svg>
+    </button>
+    <button class="btn btn--icon" id="expand" type="button" aria-label="Agrandir le lecteur">
+      <svg class="btn__icon" aria-hidden="true"><use href="#i-expand"></use></svg>
+    </button>
+  </div>
+</footer>
+
+<!-- Librairies -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+<!-- Application -->
+<script src="js/data.js"></script>
+<script src="js/waveform.js"></script>
+<script src="js/render.js"></script>
+<script src="js/player.js"></script>
+<script src="js/discography.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

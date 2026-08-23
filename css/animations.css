@@ -1,0 +1,84 @@
+/* ============================================================
+   SOUSSOL — animations
+   États de départ posés en CSS pour éviter tout flash au chargement.
+   GSAP prend le relais depuis js/animations.js.
+   ============================================================ */
+
+/* Masqué tant que la séquence de démarrage n'a pas rendu la main.
+   .js-ready est posée sur <html> par main.js. */
+.js .sidebar,
+.js .topbar,
+.js .hero__meta,
+.js .hero__stats,
+.js .hero__actions,
+.js .player {
+  opacity: 0;
+}
+
+.js .hero__name { opacity: 0; }
+
+/* Éléments révélés au scroll */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+/* Si JS est absent ou le mouvement réduit : tout est visible. */
+html:not(.js) [data-reveal],
+html:not(.js) .sidebar,
+html:not(.js) .topbar,
+html:not(.js) .player,
+html:not(.js) .hero__name,
+html:not(.js) .hero__meta,
+html:not(.js) .hero__stats,
+html:not(.js) .hero__actions {
+  opacity: 1;
+  transform: none;
+}
+
+html:not(.js) .boot { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .sidebar,
+  .js .topbar,
+  .js .hero__meta,
+  .js .hero__stats,
+  .js .hero__actions,
+  .js .hero__name,
+  .js .player,
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .boot { display: none !important; }
+}
+
+/* --- Barre d'égaliseur du lecteur --- */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eq i {
+  width: 2px;
+  height: 30%;
+  background: var(--live);
+  animation: eq 900ms var(--ease-io) infinite alternate;
+}
+.eq i:nth-child(2) { animation-delay: 140ms; }
+.eq i:nth-child(3) { animation-delay: 280ms; }
+.eq i:nth-child(4) { animation-delay: 420ms; }
+.player.is-paused .eq i { animation-play-state: paused; }
+
+@keyframes eq {
+  from { height: 20%; }
+  to   { height: 100%; }
+}
+
+/* --- Bandeau défilant --- */
+.marquee__track { animation: slide 34s linear infinite; }
+@keyframes slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}

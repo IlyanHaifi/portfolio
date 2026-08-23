@@ -1,0 +1,64 @@
+/* ============================================================
+   SOUSSOL — tokens
+   Toutes les décisions de couleur, typo et rythme sont ici.
+   ============================================================ */
+
+:root {
+  /* --- Couleurs --- */
+  --void:      #0A0A0B;   /* fond de page */
+  --carbon:    #101013;   /* surfaces */
+  --ash:       #17171C;   /* surfaces élevées */
+  --ash-hi:    #202027;   /* survol */
+  --line:      #26262E;   /* filets */
+
+  --bone:      #EAE6DB;   /* texte principal — papier, pas blanc pur */
+  --smoke:     #83838E;   /* texte secondaire */
+  --dust:      #56565F;   /* texte tertiaire, métadonnées */
+
+  --sulphur:   #E3C614;   /* accent — jaune soufre */
+  --sulphur-d: #B89E06;
+  --bruise:    #7C7BE8;   /* accent secondaire */
+  --alarm:     #E2503F;
+
+  /* Teinte vivante : réécrite en JS selon le projet survolé / en lecture */
+  --live:      #E3C614;
+  --live-soft: rgba(227, 198, 20, 0.14);
+
+  /* --- Typographie --- */
+  --display: "Archivo", "Arial Black", sans-serif;
+  --body:    "Space Grotesk", system-ui, sans-serif;
+  --mono:    "Space Mono", ui-monospace, monospace;
+
+  --fs-mega:  clamp(3.2rem, 13vw, 11rem);
+  --fs-h1:    clamp(1.9rem, 4.4vw, 3.4rem);
+  --fs-h2:    clamp(1.35rem, 2.4vw, 1.9rem);
+  --fs-body:  1rem;
+  --fs-sm:    0.875rem;
+  --fs-xs:    0.75rem;
+  --fs-micro: 0.6875rem;
+
+  /* --- Rythme --- */
+  --gap:        1rem;
+  --gutter:     clamp(1.25rem, 4vw, 3.5rem);
+  --section-y:  clamp(4rem, 10vh, 8rem);
+  --radius:     4px;
+  --radius-lg:  10px;
+
+  /* --- Chrome de l'application --- */
+  --sidebar-w: 268px;
+  --player-h:  92px;
+  --topbar-h:  64px;
+
+  /* --- Mouvement --- */
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io:   cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast:    180ms;
+  --t-med:     420ms;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --sidebar-w: 0px;
+    --player-h: 72px;
+  }
+}

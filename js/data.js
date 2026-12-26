@@ -21,7 +21,6 @@ PF.artist = {
     "Actuellement en recherche d'un stage pour la suite, et de projets sur lesquels apprendre autre chose."
   ],
   liens: {
-    github: "https://github.com/",
     linkedin: "https://www.linkedin.com/in/ilyan-haïfi-709aab386",
     mail: "mailto: ilyan.haifi@gmail.com"
   }

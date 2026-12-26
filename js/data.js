@@ -204,8 +204,7 @@ PF.projets = [
 
     ],
     liens: [
-      { label: "Essayer le scanner", url: "https://scanner-securite.vercel.app" },
-      { label: "Voir le code", url: "https://github.com/IlyanHaifi/scanner_securite" },
+      { label: "Essayer le scanner", url: "https://scanner-securite.vercel.app" }
     ],
   },
 ];

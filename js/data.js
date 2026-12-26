@@ -16,7 +16,7 @@ PF.artist = {
   // Mets ta photo dans assets/portrait.jpg — sinon le dégradé prend le relais.
   portrait: "assets/banniere.jpg",
   bio: [
-    "Développeur fullstack en devenir, actuellement sur ma 2ème année de BUT MMI à Dijon, une formation qui m'a notamment permis de réaliser un semestre d'étude en Corée du Sud.",
+    "Développeur fullstack en devenir, actuellement sur ma 3ème année de BUT MMI à Dijon, une formation qui m'a notamment permis de réaliser un semestre d'étude en Corée du Sud.",
     "J'ai eu l'occasion de travailler sur des projets assez variés, allant du développement web à la conception UX, en passant par le design graphique et l'animation web.",
     "Actuellement en recherche d'un stage pour la suite, et de projets sur lesquels apprendre autre chose."
   ],
@@ -43,7 +43,7 @@ PF.projets = [
     date: "Décembre 2026",
     duree: "4:12",
     couleur: "#23c438",
-    tags: ["PHP", "Freelance", "Solo"],
+    tags: ["Javascript", "Plotly", "Solo"],
     role: "Producteur",
     credits: "Développement, JavaScript",
     sections: [
@@ -85,7 +85,7 @@ PF.projets = [
     date: "Novembre 2026",
     duree: "1:47",
     couleur: "#E3C614",
-    tags: ["Vanilla JS", "GSAP", "Solo"],
+    tags: ["Design", "Rédaction", "Solo"],
     role: "Producteur",
     credits: "Design, rédaction, mise en page",
     sections: [
@@ -109,7 +109,7 @@ PF.projets = [
     date: "Juin 2025",
     duree: "2:20",
     couleur: "#b5bdb8",
-    tags: ["React", "Équipe"],
+    tags: ["Php", "Sql", "Solo"],
     role: "Producteur",
     credits: "Architecture, développement, modélisation de données",
     sections: [
@@ -149,19 +149,19 @@ PF.projets = [
   {
     id: "dentlo",
     titre: "Dent L'O",
-    soustitre: "Site vitrine d'un cabinet dentaire — en cours de finalisation",
+    soustitre: "Site vitrine d'un cabinet dentaire",
     type: "album",
     annee: 2026,
     date: "Août 2026",
     duree: "3:40",
     couleur: "#ececec",
-    tags: ["SQL", "PHP", "Équipe"],
+    tags: ["Developpement web", "PHP", "Solo"],
     role: "Producteur",
     credits: "Conception, développement, déploiement",
     sections: [
       { titre: "Description", texte: "Le premier site du cabinet Dent L'O, construit de zéro pendant un stage de 280 heures, en tant que seul profil technique de la structure. Le cabinet n'avait aucune présence en ligne, et personne en interne ne code, ce qui a orienté la conception." },
       { titre: "", texte: "L'enjeu n'était pas que de livrer un site, mais de livrer un site que l'équipe puisse faire vivre sans moi. Un CMS complet était surdimensionné pour six pages et ajoutait une couche de maintenance dont personne ne voulait s'occuper. J'ai donc construit en PHP, HTML, CSS et JavaScript, en centralisant tout le contenu éditable dans un fichier unique : l'équipe modifie une variable, et l'information se met à jour partout où elle apparaît." },
-      {titre: "", texte:"Le site est aujourd'hui hébergé sur mon propre espace, à des fins de test. Il reste quelques visuels à intégrer et un bloc de contenu à finaliser avec le cabinet avant la mise en ligne sur leur hébergement."},
+
     ],
     liens: [
       { label: "Voir le site",  url: "https://dent-lo-test.ifree.page" },
@@ -170,24 +170,47 @@ PF.projets = [
   {
     id: "Maison_bleue",
     titre: "La Maison Bleue",
-    soustitre: "Participation au développement — site associatif (en cours)",
+    soustitre: "Participation au développement — site associatif",
     type: "ep",
     annee: 2026,
     date: "Août 2026",
     duree: "0:58",
     couleur: "#5e7fbe",
-    tags: ["Design", "Solo"],
+    tags: ["Developpement web", "Solo"],
     role: "Remix - En featuring",
     credits: "Développement de pages, ajustements d'intégrations",
     sections: [
       { titre: "Description²", texte: "Participation au développement du site d'une association dijonnaise, déjà en ligne et maintenu par d'autres avant mon intervention. Je m'occupe principalement de deux nouvelles pages : « On parle de nous » et « Nos projets », ainsi que de quelques améliorations globales sur l'existant." },
-      { titre: "", texte: "Travailler dans le code de quelqu'un d'autre impose des contraintes qu'un projet neuf n'a pas. Le site avait ses propres conventions CSS, sa structure de fichiers, sa logique de nommage — et le réflexe naturel, quand on arrive, est d'imposer les siennes. C'est exactement ce qu'il ne faut pas faire : un site où deux façons de coder cohabitent devient impossible à maintenir pour celui qui reprendra derrière." }
+      { titre: "", texte: "Travailler dans le code de quelqu'un d'autre impose des contraintes qu'un projet neuf n'a pas. Le site avait ses propres conventions CSS, sa structure de fichiers, sa logique de nommage. Il a donc fallu pour moi m'adapter à ces conventions." }
     ],
     liens: [
-      { label: "Voir le projet", url: "https://maison-bleue-test.infinityfreeapp.com" }
+      { label: "Voir le projet", url: "https://lamaisonbleueciel.fr" }
     ],
-  }
+  },
+  {
+    id: "scanner",
+    titre: "Scanner de sécurité web",
+    soustitre: "Outil en ligne qui note les protections d'un site de A à F",
+    type: "album",
+    annee: 2026,
+    date: "Décembre 2026",
+    duree: "3:20",
+    couleur: "#ff7a62",
+    tags: ["Next.js", "TypeScript"],
+    role: "Producteur",
+    credits: "Développement, sécurité, tests, déploiement",
+    sections: [
+      { titre: "Description", texte: "On entre l'adresse d'un site, et l'outil vérifie ses protections : connexion HTTPS, certificat, cookies et en-têtes de sécurité, ces consignes invisibles que le serveur envoie au navigateur. Il donne une note de A à F, puis explique chaque problème et comment le corriger. La page entière prend la couleur de la note." },
+      { titre: "", texte: "Le plus délicat était de sécuriser l'outil lui-même. Un serveur qui visite des adresses données par des inconnus peut être détourné pour atteindre des machines internes. Le scanner contrôle donc l'adresse réelle derrière chaque nom de domaine au moment de s'y connecter, et recommence à chaque redirection. Le nombre de scans est aussi limité pour éviter les abus." },
+
+    ],
+    liens: [
+      { label: "Essayer le scanner", url: "https://scanner-securite.vercel.app" },
+      { label: "Voir le code", url: "https://github.com/IlyanHaifi/scanner_securite" },
+    ],
+  },
 ];
+
 
 /* ---------- L'ALBUM « COMPÉTENCES » ----------
    niveau : 1 à 5. Il pilote la longueur de la piste ET la barre de niveau.
@@ -200,10 +223,11 @@ PF.album = {
   annee: 2026,
   pistes: [
     { titre: "Front-end", detail: "HTML, CSS, JavaScript", niveau: 5 },
-    { titre: "Back-end", detail: "PHP, APIs", niveau: 4 },
-    { titre: "Bases de données", detail: "SQL, modélisation", niveau: 4 },
-    { titre: "Frameworks", detail: "React", niveau: 3 },
-    { titre: "Outils", detail: "Git, Linux", niveau: 3 },
+    { titre: "Back-end", detail: "PHP, Python, APIs", niveau: 4 },
+    { titre: "Bases de données", detail: "SQL, Neo4j, modélisation", niveau: 4 },
+    { titre: "Frameworks", detail: "React, Laravel", niveau: 3 },
+    { titre: "CMS", detail: "Wordpress, Drupal", niveau: 3 },  
+    { titre: "Outils", detail: "Git, Linux, Docker", niveau: 3 },
     { titre: "Mise en ligne", detail: "OVH, FTP", niveau: 4 },
     { titre: "Langues (Bonus Track)", detail: "Français, anglais", niveau: 5 }
   ]
